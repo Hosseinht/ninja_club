@@ -1,0 +1,45 @@
+[project]
+name = "connecting-all"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.2.1",
+    "django-autocomplete-light>=3.12.1",
+    "django-cors-headers>=4.7.0",
+    "django-ninja>=1.4.1",
+    "django-ninja-extra>=0.30.0",
+    "django-ninja-jwt>=5.3.7",
+    "django-phonenumber-field>=8.1.0",
+    "django-stubs>=5.2.0",
+    "phonenumbers>=9.0.5",
+    "pillow>=11.2.1",
+    "psycopg>=3.2.9",
+    "pydantic-extra-types>=2.10.4",
+    "pydantic[email]>=2.11.4",
+    "python-dotenv>=1.1.0",
+    "rich>=14.0.0",
+    "social-auth-app-django>=5.4.3",
+    "starlette>=0.46.2",
+    "uvicorn>=0.34.2",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+extend-select = ["E501", "N", "R", "I"]
+ignore = ["F401"]
+
+[dependency-groups]
+dev = [
+    "faker>=37.3.0",
+    "pytest-django>=4.11.1",
+    "pytest-factoryboy>=2.7.0",
+    "pytest-mock>=3.14.0",
+    "django-debug-toolbar>=5.2.0",
+    "ruff>=0.11.10",
+    "pre-commit>=4.2.0",
+]
+

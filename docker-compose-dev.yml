@@ -1,0 +1,51 @@
+version: '3.9'
+
+services:
+  # Django Web Application Service
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: clubs_api
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .envs/.env.dev
+    tty: true
+    stdin_open: true
+    environment:
+      - TERM=xterm-256color
+      - RICH_FORCE_TERMINAL=true
+      - RICH_FORCE_COLOR=true
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # PostgreSQL Database Service
+  db:
+    image: postgres:15-alpine
+    container_name: clubs_db
+    volumes:
+      - clubs_postgres_data:/var/lib/postgresql/data/
+    ports:
+      - "5432:5432"
+    env_file:
+      - .envs/.env.dev
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+
+volumes:
+  clubs_postgres_data:
